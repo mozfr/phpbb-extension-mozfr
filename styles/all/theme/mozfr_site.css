@@ -1,5 +1,10 @@
 /* MozFR Site Integration: scoped styles only; no prosilver selectors are changed. */
 .mozfr-top-menu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: .75rem 1.5rem;
 	margin: 0 0 1rem;
 	padding: .5rem 1rem;
 	background: var(--mozfr-bg, #fafaf9);
@@ -9,6 +14,7 @@
 
 .mozfr-top-menu ul {
 	display: flex;
+	flex: 1;
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: .25rem;
@@ -21,7 +27,7 @@
 	list-style: none;
 }
 
-.mozfr-top-menu a {
+.mozfr-top-menu ul a {
 	display: block;
 	padding: .45rem .9rem;
 	border-radius: 999px;
@@ -32,12 +38,64 @@
 	transition: background-color .15s, color .15s;
 }
 
-.mozfr-top-menu a:hover,
-.mozfr-top-menu a:focus-visible,
-.mozfr-top-menu a.active {
+.mozfr-top-menu ul a:hover,
+.mozfr-top-menu ul a:focus-visible,
+.mozfr-top-menu ul a.active {
 	background: var(--mozfr-accent-soft, #e8f0fe);
 	color: var(--mozfr-accent, #0250bb);
 	text-decoration: none;
+}
+
+.mozfr-top-menu .mozfrtext {
+	display: inline-block;
+	padding: 0 10px;
+	color: #fff;
+	background: var(--mozfr-footer-bg, #15111f);
+	font-family: var(--mozfr-font-title, "Zilla Slab", serif);
+	font-size: 1.6rem;
+	font-weight: 700;
+	line-height: 1.5;
+	border-radius: 6px 6px 0 0;
+	border-bottom: 4px solid;
+	border-image: var(--mozfr-rainbow, linear-gradient(to right, #009de0 20%, #fed500 20% 40%, #8dbb0f 40% 60%, #6d1f80 60% 80%, #e31c2a 80%)) 1;
+	text-decoration: none;
+	transition: transform .15s;
+}
+
+.mozfr-top-menu .mozfrtext span {
+	font-style: italic;
+	font-weight: 300;
+	color: deepskyblue;
+}
+
+.mozfr-top-menu .mozfrtext:hover,
+.mozfr-top-menu .mozfrtext:focus-visible {
+	color: #fff;
+	text-decoration: none;
+	transform: translateY(-2px);
+}
+
+.mozfr-top-menu .getfirefox {
+	display: inline-block;
+	padding: .55rem 1.1rem;
+	color: #fff;
+	background: var(--mozfr-gradient, linear-gradient(135deg, #0250bb, #6d1f80));
+	border-radius: 999px;
+	box-shadow: 0 4px 14px -4px rgb(2 80 187 / 55%);
+	font-size: .95rem;
+	font-weight: 600;
+	line-height: 1.4;
+	text-decoration: none;
+	white-space: nowrap;
+	transition: transform .15s, box-shadow .15s;
+}
+
+.mozfr-top-menu .getfirefox:hover,
+.mozfr-top-menu .getfirefox:focus-visible {
+	color: #fff;
+	text-decoration: none;
+	transform: translateY(-2px);
+	box-shadow: 0 8px 20px -6px rgb(109 31 128 / 60%);
 }
 
 .mozfr-matomo-privacy {
@@ -46,16 +104,31 @@
 
 @media (max-width: 700px) {
 	.mozfr-top-menu {
+		gap: .25rem .75rem;
 		padding: .5rem;
 	}
 
-	.mozfr-top-menu ul {
-		justify-content: flex-start;
+	.mozfr-top-menu .mozfrtext {
+		font-size: 1.25rem;
 	}
 
-	.mozfr-top-menu a {
-		padding: .35rem .6rem;
+	.mozfr-top-menu .getfirefox {
+		padding: .35rem .8rem;
+		font-size: .8rem;
+		box-shadow: none;
+	}
+
+	.mozfr-top-menu ul {
+		order: 3;
+		flex: 0 0 100%;
+		justify-content: space-between;
+		gap: 0;
+	}
+
+	.mozfr-top-menu ul a {
+		padding: .3rem .5rem;
 		font-size: .85rem;
+		white-space: nowrap;
 	}
 }
 
@@ -65,12 +138,12 @@
 		border-bottom-color: var(--mozfr-border, #322c45);
 	}
 
-	.mozfr-top-menu a {
+	.mozfr-top-menu ul a {
 		color: var(--mozfr-text, #ebe9f2);
 	}
 
-	.mozfr-top-menu a:hover,
-	.mozfr-top-menu a:focus-visible {
+	.mozfr-top-menu ul a:hover,
+	.mozfr-top-menu ul a:focus-visible {
 		background: var(--mozfr-accent-soft, #26304a);
 		color: var(--mozfr-accent, #7db2ff);
 	}

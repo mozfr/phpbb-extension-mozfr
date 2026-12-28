@@ -1,9 +1,11 @@
 {% if MOZFR_MENU_ENABLED and loops.mozfr_menu_items|length %}
 <nav id="mozfr-top-menu" class="mozfr-top-menu" role="navigation" aria-label="{{ lang('MOZFR_MENU_LABEL')|e('html_attr') }}">
+	<a class="mozfrtext" href="https://www.mozfr.org" title="Communauté francophone de Mozilla">moz<span>fr</span></a>
 	<ul>
 		{% for item in loops.mozfr_menu_items %}
 		<li><a href="{{ item.URL|e('html_attr') }}"{% if item.ACTIVE %} class="active" aria-current="page"{% endif %}>{{ item.LABEL|e('html') }}</a></li>
 		{% endfor %}
 	</ul>
+	<a class="getfirefox" href="https://www.mozilla.org/fr/firefox/download/thanks/?source=mozfr">Télécharger Firefox</a>
 </nav>
 {% endif %}
