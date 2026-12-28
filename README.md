@@ -44,6 +44,8 @@ Participer|https://www.mozfr.org/participer/
 
 The menu is rendered by the extension's `overall_header_body_before` event, immediately after the opening `<body>` tag and before the forum wrapper, so it appears at the very top of the page. Its stylesheet is scoped to `.mozfr-top-menu` and does not alter prosilver selectors.
 
+To edit the links, open **Extensions → MozFR Site Integration → Settings → Top menu → Menu links** in the ACP. Enter one `Label|URL` pair per line, save the settings, and purge the phpBB cache.
+
 ### Matomo
 
 The ACP provides the Matomo base URL and site ID. The defaults match the current board:
