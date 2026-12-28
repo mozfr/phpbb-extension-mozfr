@@ -79,6 +79,7 @@ class listener implements EventSubscriberInterface
                 $this->template->assign_block_vars('mozfr_menu_items', [
                     'LABEL' => $item['label'],
                     'URL' => $item['url'],
+                    'ACTIVE' => $item['active'],
                 ]);
             }
         }

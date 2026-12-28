@@ -14,6 +14,7 @@ final class settings
         return [
             'mozfr_menu_enabled' => 1,
             'mozfr_menu_links' => implode("\n", [
+                'Accueil|https://www.mozfr.org',
                 'Nouvelles|https://blog.mozfr.org',
                 'Forums|https://forums.mozfr.org',
                 'Planète|https://planete.mozfr.org',
@@ -98,7 +99,7 @@ final class settings
      * Parse Label|URL lines from the ACP menu-links setting.
      *
      * @param mixed $config
-     * @return array<int, array{label: string, url: string}>
+     * @return array<int, array{label: string, url: string, active: bool}>
      */
     public static function menuItems($config): array
     {
@@ -128,6 +129,7 @@ final class settings
             $items[] = [
                 'label' => $label,
                 'url' => $url,
+                'active' => parse_url($url, PHP_URL_HOST) === 'forums.mozfr.org',
             ];
         }
 

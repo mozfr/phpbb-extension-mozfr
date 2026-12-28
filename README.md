@@ -35,12 +35,15 @@ All PHP, templates, language files, and assets live in the extension. **No phpBB
 The menu links use one `Label|URL` pair per line. Only valid HTTP and HTTPS URLs are accepted. The default links are:
 
 ```text
+Accueil|https://www.mozfr.org
 Nouvelles|https://blog.mozfr.org
 Forums|https://forums.mozfr.org
 Planète|https://planete.mozfr.org
 Participer|https://www.mozfr.org/participer/
 À propos|https://www.mozfr.org/manifesto/
 ```
+
+The Forums link is marked as active by the extension.
 
 The menu is rendered by the extension's `overall_header_body_before` event, immediately after the opening `<body>` tag and before the forum wrapper, so it appears at the very top of the page. Its stylesheet is scoped to `.mozfr-top-menu` and does not alter prosilver selectors.
 

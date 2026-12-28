@@ -12,8 +12,12 @@ function check_setting($condition, $message)
 }
 
 $config = settings::defaults();
+$default_items = settings::menuItems($config);
 
-check_setting(count(settings::menuItems($config)) === 5, 'The default menu must contain five links.');
+check_setting(count($default_items) === 6, 'The default menu must contain six links.');
+check_setting($default_items[0]['label'] === 'Accueil', 'Accueil must be the first default link.');
+check_setting($default_items[2]['active'] === true, 'Forums must be the active default link.');
+check_setting($default_items[1]['active'] === false, 'Other default links must not be active.');
 check_setting(settings::matomoUrl($config) === 'https://piwik.mozfr.org/', 'The default Matomo URL is incorrect.');
 check_setting(settings::matomoSiteId($config) === 9, 'The default Matomo site ID is incorrect.');
 check_setting(settings::validMenuLinks(''), 'Empty menu input should be allowed.');
