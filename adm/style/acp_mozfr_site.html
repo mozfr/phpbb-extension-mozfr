@@ -1,0 +1,61 @@
+<h1>{{ lang('ACP_MOZFR_SITE_TITLE') }}</h1>
+<p>{{ lang('ACP_MOZFR_SITE_EXPLAIN') }}</p>
+
+<form id="mozfr-site-settings" method="post" action="{{ U_ACTION }}">
+	<fieldset>
+		<legend>{{ lang('ACP_MOZFR_SITE_MENU') }}</legend>
+		<dl>
+			<dt><label for="menu_enabled">{{ lang('ACP_MOZFR_SITE_MENU_ENABLED') }}</label></dt>
+			<dd><input type="checkbox" id="menu_enabled" name="menu_enabled" value="1"{% if MENU_ENABLED %} checked="checked"{% endif %} /></dd>
+		</dl>
+		<dl>
+			<dt><label for="menu_links">{{ lang('ACP_MOZFR_SITE_MENU_LINKS') }}</label><br /><span>{{ lang('ACP_MOZFR_SITE_MENU_LINKS_EXPLAIN') }}</span></dt>
+			<dd><textarea id="menu_links" name="menu_links" rows="8" cols="70">{{ MENU_LINKS|e('html') }}</textarea></dd>
+		</dl>
+	</fieldset>
+
+	<fieldset>
+		<legend>{{ lang('ACP_MOZFR_SITE_MATOMO') }}</legend>
+		<dl>
+			<dt><label for="matomo_enabled">{{ lang('ACP_MOZFR_SITE_MATOMO_ENABLED') }}</label></dt>
+			<dd><input type="checkbox" id="matomo_enabled" name="matomo_enabled" value="1"{% if MATOMO_ENABLED %} checked="checked"{% endif %} /></dd>
+		</dl>
+		<dl>
+			<dt><label for="matomo_url">{{ lang('ACP_MOZFR_SITE_MATOMO_URL') }}</label><br /><span>{{ lang('ACP_MOZFR_SITE_MATOMO_URL_EXPLAIN') }}</span></dt>
+			<dd><input type="url" id="matomo_url" name="matomo_url" value="{{ MATOMO_URL|e('html_attr') }}" size="60" /></dd>
+		</dl>
+		<dl>
+			<dt><label for="matomo_site_id">{{ lang('ACP_MOZFR_SITE_MATOMO_SITE_ID') }}</label></dt>
+			<dd><input type="number" id="matomo_site_id" name="matomo_site_id" value="{{ MATOMO_SITE_ID|e('html_attr') }}" min="1" step="1" /></dd>
+		</dl>
+	</fieldset>
+
+	<fieldset>
+		<legend>{{ lang('ACP_MOZFR_SITE_PRIVACY') }}</legend>
+		<dl>
+			<dt><label for="privacy_blurb_enabled">{{ lang('ACP_MOZFR_SITE_PRIVACY_ENABLED') }}</label></dt>
+			<dd><input type="checkbox" id="privacy_blurb_enabled" name="privacy_blurb_enabled" value="1"{% if PRIVACY_BLURB_ENABLED %} checked="checked"{% endif %} /></dd>
+		</dl>
+		<dl>
+			<dt><label for="blurb_title">{{ lang('ACP_MOZFR_SITE_BLURB_TITLE') }}</label></dt>
+			<dd><input type="text" id="blurb_title" name="blurb_title" value="{{ BLURB_TITLE|e('html_attr') }}" size="60" /></dd>
+		</dl>
+		<dl>
+			<dt><label for="blurb_text">{{ lang('ACP_MOZFR_SITE_BLURB_TEXT') }}</label><br /><span>{{ lang('ACP_MOZFR_SITE_BLURB_TEXT_EXPLAIN') }}</span></dt>
+			<dd><textarea id="blurb_text" name="blurb_text" rows="6" cols="70">{{ BLURB_TEXT|e('html') }}</textarea></dd>
+		</dl>
+		<dl>
+			<dt><label for="optout_text">{{ lang('ACP_MOZFR_SITE_OPTOUT_TEXT') }}</label></dt>
+			<dd><textarea id="optout_text" name="optout_text" rows="3" cols="70">{{ OPTOUT_TEXT|e('html') }}</textarea></dd>
+		</dl>
+		<dl>
+			<dt><label for="optout_fallback">{{ lang('ACP_MOZFR_SITE_OPTOUT_FALLBACK') }}</label></dt>
+			<dd><textarea id="optout_fallback" name="optout_fallback" rows="4" cols="70">{{ OPTOUT_FALLBACK|e('html') }}</textarea></dd>
+		</dl>
+	</fieldset>
+
+	<p class="submit-buttons">
+		<input class="button1" type="submit" id="submit" name="submit" value="{{ lang('SUBMIT')|e('html_attr') }}" />
+		{{ S_FORM_TOKEN }}
+	</p>
+</form>

@@ -1,0 +1,76 @@
+/* MozFR Site Integration: scoped styles only; no prosilver selectors are changed. */
+.mozfr-top-menu {
+	margin: 0 0 1rem;
+	padding: .5rem 1rem;
+	background: var(--mozfr-bg, #fafaf9);
+	border-bottom: 1px solid var(--mozfr-border, #e4e4e7);
+	font-family: var(--mozfr-font, Inter, system-ui, sans-serif);
+}
+
+.mozfr-top-menu ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: .25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.mozfr-top-menu li {
+	list-style: none;
+}
+
+.mozfr-top-menu a {
+	display: block;
+	padding: .45rem .9rem;
+	border-radius: 999px;
+	color: var(--mozfr-text, #1c1b22);
+	font-size: .95rem;
+	font-weight: 500;
+	text-decoration: none;
+	transition: background-color .15s, color .15s;
+}
+
+.mozfr-top-menu a:hover,
+.mozfr-top-menu a:focus-visible {
+	background: var(--mozfr-accent-soft, #e8f0fe);
+	color: var(--mozfr-accent, #0250bb);
+	text-decoration: none;
+}
+
+.mozfr-matomo-privacy {
+	margin: 1rem 0;
+}
+
+@media (max-width: 700px) {
+	.mozfr-top-menu {
+		padding: .5rem;
+	}
+
+	.mozfr-top-menu ul {
+		justify-content: flex-start;
+	}
+
+	.mozfr-top-menu a {
+		padding: .35rem .6rem;
+		font-size: .85rem;
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.mozfr-top-menu {
+		background: var(--mozfr-bg, #14111c);
+		border-bottom-color: var(--mozfr-border, #322c45);
+	}
+
+	.mozfr-top-menu a {
+		color: var(--mozfr-text, #ebe9f2);
+	}
+
+	.mozfr-top-menu a:hover,
+	.mozfr-top-menu a:focus-visible {
+		background: var(--mozfr-accent-soft, #26304a);
+		color: var(--mozfr-accent, #7db2ff);
+	}
+}

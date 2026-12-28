@@ -1,0 +1,23 @@
+{
+    "name": "mozfr/site",
+    "type": "phpbb-extension",
+    "description": "MozFR navigation, Matomo tracking and privacy notice for phpBB, without core file changes.",
+    "version": "1.0.0",
+    "license": "GPL-2.0-only",
+    "authors": [
+        {
+            "name": "MozFR contributors",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "extra": {
+        "display-name": "MozFR Site Integration",
+        "soft-require": {
+            "phpbb/phpbb": ">=3.3.0,<4.0.0@dev"
+        }
+    }
+}

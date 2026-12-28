@@ -1,0 +1,13 @@
+{% if MOZFR_PRIVACY_BLURB_ENABLED and S_AGREEMENT and AGREEMENT_TITLE == lang('PRIVACY') %}
+<div class="panel mozfr-matomo-privacy">
+	<div class="inner">
+		<div class="content">
+			<h3>{{ MOZFR_BLURB_TITLE|e('html') }}</h3>
+			<p>{{ MOZFR_BLURB_TEXT|e('html') }}</p>
+			<p>{{ MOZFR_OPTOUT_TEXT|e('html') }}</p>
+			<div id="matomo-opt-out"><p><em>{{ MOZFR_OPTOUT_FALLBACK|e('html') }}</em></p></div>
+			<script src="{{ MOZFR_MATOMO_OPT_OUT_URL|e('html_attr') }}"></script>
+		</div>
+	</div>
+</div>
+{% endif %}

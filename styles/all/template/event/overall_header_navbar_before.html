@@ -1,0 +1,9 @@
+{% if MOZFR_MENU_ENABLED and loops.mozfr_menu_items|length %}
+<nav id="mozfr-top-menu" class="mozfr-top-menu" role="navigation" aria-label="{{ lang('MOZFR_MENU_LABEL')|e('html_attr') }}">
+	<ul>
+		{% for item in loops.mozfr_menu_items %}
+		<li><a href="{{ item.URL|e('html_attr') }}">{{ item.LABEL|e('html') }}</a></li>
+		{% endfor %}
+	</ul>
+</nav>
+{% endif %}

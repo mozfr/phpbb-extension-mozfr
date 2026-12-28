@@ -1,0 +1,9 @@
+services:
+    mozfr.site.listener:
+        class: 'mozfr\site\event\listener'
+        arguments:
+            - '@config'
+            - '@template'
+            - '@language'
+        tags:
+            - { name: event.listener }
