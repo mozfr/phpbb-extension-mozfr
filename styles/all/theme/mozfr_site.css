@@ -1,13 +1,18 @@
 /* MozFR Site Integration: scoped styles only; no prosilver selectors are changed. */
 .mozfr-top-menu {
+	position: sticky;
+	top: 0;
+	z-index: 10;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: .75rem 1.5rem;
-	margin: 0 0 1rem;
-	padding: .5rem max(1.5rem, calc((100% - 1100px) / 2));
-	background: var(--mozfr-bg, #fafaf9);
+	margin: 0;
+	padding: .75rem max(1.5rem, calc((100% - 1100px) / 2));
+	background: color-mix(in srgb, var(--mozfr-bg, #fafaf9) 80%, transparent);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
 	border-bottom: 1px solid var(--mozfr-border, #e4e4e7);
 	font-family: var(--mozfr-font, Inter, system-ui, sans-serif);
 }
@@ -50,7 +55,8 @@
 	display: inline-block;
 	padding: 0 10px;
 	color: #fff;
-	background: var(--mozfr-footer-bg, #15111f);
+	/* Same badge colour as www.mozfr.org in both light and dark modes. */
+	background: #15111f;
 	font-family: var(--mozfr-font-title, "Zilla Slab", serif);
 	font-size: 1.6rem;
 	font-weight: 700;
@@ -104,8 +110,9 @@
 
 @media (max-width: 700px) {
 	.mozfr-top-menu {
+		position: static;
 		gap: .25rem .75rem;
-		padding: .5rem 1rem;
+		padding: .4rem 1rem;
 	}
 
 	.mozfr-top-menu .mozfrtext {
@@ -121,8 +128,10 @@
 	.mozfr-top-menu ul {
 		order: 3;
 		flex: 0 0 100%;
+		flex-wrap: nowrap;
 		justify-content: space-between;
 		gap: 0;
+		overflow-x: auto;
 	}
 
 	.mozfr-top-menu ul a {
@@ -134,7 +143,7 @@
 
 @media (prefers-color-scheme: dark) {
 	.mozfr-top-menu {
-		background: var(--mozfr-bg, #14111c);
+		background: color-mix(in srgb, var(--mozfr-bg, #14111c) 80%, transparent);
 		border-bottom-color: var(--mozfr-border, #322c45);
 	}
 
@@ -143,7 +152,8 @@
 	}
 
 	.mozfr-top-menu ul a:hover,
-	.mozfr-top-menu ul a:focus-visible {
+	.mozfr-top-menu ul a:focus-visible,
+	.mozfr-top-menu ul a.active {
 		background: var(--mozfr-accent-soft, #26304a);
 		color: var(--mozfr-accent, #7db2ff);
 	}
