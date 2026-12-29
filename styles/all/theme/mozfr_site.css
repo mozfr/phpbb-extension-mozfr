@@ -59,7 +59,8 @@
 	background: #15111f;
 	font-family: var(--mozfr-font-title, "Zilla Slab", serif);
 	font-size: 1.6rem;
-	font-weight: 700;
+	/* Logo kept in Regular; content headings use the real 700 face. */
+	font-weight: 400;
 	line-height: 1.5;
 	border-radius: 6px 6px 0 0;
 	border-bottom: 4px solid;
